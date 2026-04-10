@@ -1,0 +1,100 @@
+# Example entry:
+#
+# gzip = {
+#     # Command to run. All the other options are just flags for this.
+#     cmd = 'gzip',
+#
+#     # Decompress command; should read from stdin and output to stdout.
+#     decompress = '-d -c -',
+#
+#     # Default compression command; should match one of the entries in compare.
+#     # Optional; only used for highlighting in HTML output.
+#     default = '-6 -c -',
+#
+#     # Command to get the version.
+#     version = '--version',
+#
+#     # Optional regexp to run on the output of version. Uses the last submatch.
+#     re-version = '',
+#
+#     # List of different invocations to compare; should read from stdin and
+#     # output to stdout.
+#     #
+#     # %d is replaced with the input byte size.
+#     compare = ['-1 -c -', '-2 -c -', '-3 -c -', '-4 -c -', '-5 -c -', '-6 -c -', '-7 -c -', '-8 -c -', '-9 -c -'],
+# }
+
+
+gzip = {
+	cmd        = 'gzip',
+	decompress = '-d -c -',
+	default    = '-6 -c -',
+	version    = '--version',
+	re-version = '^gzip [0-9.]+',
+	compare    = ['-1 -c -', '-2 -c -', '-3 -c -', '-4 -c -', '-5 -c -', '-6 -c -', '-7 -c -', '-8 -c -', '-9 -c -'],
+}
+
+pigz = {
+	cmd        = 'pigz',
+	decompress = '-d -c -',
+	default    = '-6 -c -',
+	version    = '--version',
+	compare    = ['-1 -c -', '-2 -c -', '-3 -c -', '-4 -c -', '-5 -c -', '-6 -c -', '-7 -c -', '-8 -c -', '-9 -c -', '-11 -c -'],
+}
+
+bzip2 = {
+	cmd        = 'bzip2',
+	decompress = '-d -c -',
+	default    = '-9 -c -',
+	version    = '--help',
+	re-version = 'Version ([0-9.]+)',
+	compare    = ['-1 -c -', '-2 -c -', '-3 -c -', '-4 -c -', '-5 -c -', '-6 -c -', '-7 -c -', '-8 -c -', '-9 -c -'],
+}
+
+xz = {
+	cmd        = 'xz',
+	decompress = '-d -c -',
+	default    = '-6 -c -',
+	version    = '--version',
+	re-version = 'xz \(XZ Utils\) (5.8.3)',
+	compare    = ['-0 -c -', '-1 -c -', '-2 -c -', '-3 -c -', '-4 -c -', '-5 -c -', '-6 -c -', '-7 -c -', '-8 -c -', '-9 -c -']
+}
+
+# TODO: add --stream-size=%d
+zstd = {
+	cmd        = 'zstd',
+	decompress = '-d -c -',
+	default    = '-3 -c -',
+	version    = '--version',
+	re-version = 'v([0-9.]+)',
+	compare    = ['-1 -c -', '-2 -c -', '-3 -c -', '-4 -c -', '-5 -c -', '-6 -c -', '-7 -c -', '-8 -c -', '-9 -c -', '-10 -c -',
+	              '-11 -c -', '-12 -c -', '-13 -c -', '-14 -c -', '-15 -c -', '-16 -c -', '-17 -c -', '-18 -c -', '-19 -c -']
+}
+zstd-multithread = {
+	cmd        = 'zstd',
+	decompress = '-d -c -',
+	default    = '-3 -c -',
+	version    = '--version',
+	re-version = 'v([0-9.]+)',
+	compare    = ['-T0 -3 -c -', '-T0 -7 -c -', '-T0 -11 -c -', '-T0 -15 -c -', '-T0 -19 -c -'],
+}
+zstd-ultra = {
+	cmd        = 'zstd',
+	decompress = '-d -c -',
+	default    = '-3 -c -',
+	version    = '--version',
+	re-version = 'v([0-9.]+)',
+	compare    = [ # always use -T0 for these as they're so slow.
+	              '-T0 -20 --ultra -c -', '-T0 -21 --ultra -c -', '-T0 -22 --ultra -c -'],
+}
+zstd-fast = {
+	cmd        = 'zstd',
+	decompress = '-d -c -',
+	default    = '-3 -c -',
+	version    = '--version',
+	re-version = 'v([0-9.]+)',
+	compare    = ['--fast=1 -c -', '--fast=2 -c -', '--fast=3 -c -', '--fast=4 -c -', '--fast=5 -c -',
+	              '--fast=6 -c -', '--fast=7 -c -', '--fast=8 -c -', '--fast=9 -c -', '--fast=10 -c -',
+	              '--fast=11 -c -', '--fast=12 -c -', '--fast=13 -c -', '--fast=14 -c -', '--fast=15 -c -',
+	              '--fast=16 -c -', '--fast=17 -c -', '--fast=18 -c -', '--fast=19 -c -', '--fast=20 -c -'],
+}
